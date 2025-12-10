@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shika — Photography</title>
+  <link rel="stylesheet" href="styles/style.css">
+  <style>
+    /* Small extra styles for auth/upload UI (keeps same theme) */
+    .auth-row{display:flex;gap:10px;align-items:center}
+    .user-badge{display:flex;gap:8px;align-items:center;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,0.02)}
+    .user-badge .name{color:var(--accent)}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:6px 8px;border-radius:8px}
+    .modal .small-note{color:var(--muted);font-size:13px;margin-bottom:8px}
+    /* ensure modals are above gallery */
+    .modal{z-index:20000}
+  </style>
+</head>
+
+<body>
+  <header class="nav-blur">
+    <div class="brand">
+      <div class="logo">S</div>
+      <div>
+        <h1>Shika — Photography</h1>
+        <p class="subtitle">Portfolio · Prints · Licensing</p>
+      </div>
+    </div>
+
+    <div class="nav-controls">
+      <input id="search" type="search" placeholder="Search photos…">
+      <div id="authArea" class="auth-row">
+        <button id="loginOpen" class="btn">Login</button>
+        <button id="signupOpen" class="btn">Sign up</button>
+        <button id="uploadOpen" class="btn primary" style="display:none">Upload</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <h2>Discover Visual Stories</h2>
+    <p>Explore landscapes, portraits, architecture and moments captured through my lens.</p>
+  </section>
+
+  <!-- FILTER PANEL -->
+  <section class="filter-panel">
+    <div>
+      <h3>Categories</h3>
+      <div id="chips" class="chips"></div>
+    </div>
+
+    <div class="sub-controls">
+      <div class="ctrl">
+        <label>Columns</label>
+        <div class="toggle">
+          <button class="chip small" data-cols="1">1</button>
+          <button class="chip small" data-cols="2">2</button>
+          <button class="chip small active" data-cols="3">3</button>
+          <button class="chip small" data-cols="4">4</button>
+        </div>
+      </div>
+
+      <div class="ctrl">
+        <label>Sort</label>
+        <div class="toggle">
+          <button class="chip small active" data-sort="new">New</button>
+          <button class="chip small" data-sort="old">Old</button>
+          <button class="chip small" data-sort="title">Title</button>
+        </div>
+      </div>
+
+      <button id="resetBtn" class="btn soft">Reset</button>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <main>
+    <section id="gallery" class="gallery">
+
+  <!-- PHOTO LOOP -->
+  <!-- Just change captions, categories, dates as you want -->
+
+  <!-- 1 -->
+  <figure class="card" data-full="images/photo1-large.jpg"
+          data-caption="Image 1 — Large Mountain"
+          data-category="Landscape"
+          data-date="2024-01-10" tabindex="0">
+    <img src="images/photo1-thumb.jpg"
+         data-src="images/photo1-thumb.jpg"
+         data-srcset="images/photo1-thumb.jpg 400w, images/photo1-large.jpg 1600w"
+         alt="Image 1">
+    <figcaption>Image 1</figcaption>
+  </figure>
+
+  <!-- 2 -->
+  <figure class="card" data-full="images/photo2-large.jpg"
+          data-caption="Image 2 — Forest Path"
+          data-category="Nature"
+          data-date="2024-01-12" tabindex="0">
+    <img src="images/photo2-thumb.jpg"
+         data-src="images/photo2-thumb.jpg"
+         data-srcset="images/photo2-thumb.jpg 400w, images/photo2-large.jpg 1600w"
+         alt="Image 2">
+    <figcaption>Image 2</figcaption>
+  </figure>
+
+  <!-- 3 -->
+  <figure class="card" data-full="images/photo3-large.jpeg"
+          data-caption="Image 3 — Portrait Girl"
+          data-category="Portrait"
+          data-date="2024-02-10" tabindex="0">
+    <img src="images/photo3-thumb.jpg"
+         data-src="images/photo3-thumb.jpg"
+         data-srcset="images/photo3-thumb.jpg 400w, images/photo3-large.jpeg 1600w"
+         alt="Image 3">
+    <figcaption>Image 3</figcaption>
+  </figure>
+
+  <!-- 4 -->
+  <figure class="card" data-full="images/photo4-large.jpeg"
+          data-caption="Image 4 — Blue Lake"
+          data-category="Travel"
+          data-date="2024-02-20" tabindex="0">
+    <img src="images/photo4-thumb.jpg"
+         data-src="images/photo4-thumb.jpg"
+         data-srcset="images/photo4-thumb.jpg 400w, images/photo4-large.jpeg 1600w"
+         alt="Image 4">
+    <figcaption>Image 4</figcaption>
+  </figure>
+
+  <!-- 5 -->
+  <figure class="card" data-full="images/photo5-large.jpg"
+          data-caption="Image 5 — Old Temple"
+          data-category="Architecture"
+          data-date="2024-03-01" tabindex="0">
+    <img src="images/photo5-thumb.jpeg"
+         data-src="images/photo5-thumb.jpeg"
+         data-srcset="images/photo5-thumb.jpeg 400w, images/photo5-large.jpg 1600w"
+         alt="Image 5">
+    <figcaption>Image 5</figcaption>
+  </figure>
+
+  <!-- 6 -->
+  <figure class="card" data-full="images/photo6-large.jpg"
+          data-caption="Image 6 — Sunset Beach"
+          data-category="Landscape"
+          data-date="2024-03-15" tabindex="0">
+    <img src="images/photo6-thumb.jpg"
+         data-src="images/photo6-thumb.jpg"
+         data-srcset="images/photo6-thumb.jpg 400w, images/photo6-large.jpg 1600w"
+         alt="Image 6">
+    <figcaption>Image 6</figcaption>
+  </figure>
+
+  <!-- 7 -->
+  <figure class="card" data-full="images/photo7-large.jpg"
+          data-caption="Image 7 — Street Shot"
+          data-category="Street"
+          data-date="2024-04-01" tabindex="0">
+    <img src="images/photo7-thumb.jpeg"
+         data-src="images/photo7-thumb.jpeg"
+         data-srcset="images/photo7-thumb.jpeg 400w, images/photo7-large.jpg 1600w"
+         alt="Image 7">
+    <figcaption>Image 7</figcaption>
+  </figure>
+
+  <!-- 8 -->
+  <figure class="card" data-full="images/photo8-large.jpg"
+          data-caption="Image 8 — Desert Dunes"
+          data-category="Travel"
+          data-date="2024-04-18" tabindex="0">
+    <img src="images/photo8-thumb.jpg"
+         data-src="images/photo8-thumb.jpg"
+         data-srcset="images/photo8-thumb.jpg 400w, images/photo8-large.jpg 1600w"
+         alt="Image 8">
+    <figcaption>Image 8</figcaption>
+  </figure>
+
+  <!-- 9 -->
+  <figure class="card" data-full="images/photo9-large.jpg"
+          data-caption="Image 9 — Night Lights"
+          data-category="Night,City"
+          data-date="2024-05-01" tabindex="0">
+    <img src="images/photo9-thumb.jpeg"
+         data-src="images/photo9-thumb.jpeg"
+         data-srcset="images/photo9-thumb.jpeg 400w, images/photo9-large.jpg 1600w"
+         alt="Image 9">
+    <figcaption>Image 9</figcaption>
+  </figure>
+
+</section>
+
+  </main>
+
+  <footer>
+    © <span id="year"></span> Shika · Photography Portfolio
+  </footer>
+
+  <!-- CONTACT MODAL (your web3forms form kept) -->
+  <div id="modal" class="modal" aria-hidden="true" style="display:none">
+    <div class="modal-card">
+      <h3>Contact / Prints</h3>
+      <p class="modal-sub">Send a message for bookings, prints or licensing.</p>
+
+      <form id="contactForm" action="https://api.web3forms.com/submit" method="POST" target="_blank">
+        <input type="hidden" name="access_key" value="a9f84039-dd24-41e3-971b-2dc1017c4d29">
+        <div class="field"><label>Name</label><input id="cfName" name="name" required></div>
+        <div class="field"><label>Email</label><input id="cfEmail" type="email" name="email" required></div>
+        <div class="field"><label>Message</label><textarea id="cfMessage" name="message" required></textarea></div>
+
+        <div style="display:flex;gap:8px;justify-content:flex-end">
+          <button class="btn" type="button" id="modalCancel">Cancel</button>
+          <button class="btn primary" type="submit">Send</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- LOGIN / SIGNUP MODAL -->
+  <div id="authModal" class="modal" style="display:none" aria-hidden="true">
+    <div class="modal-card">
+      <h3 id="authTitle">Login</h3>
+      <p class="small-note">Demo auth stored in browser localStorage. Not secure for production.</p>
+
+      <div id="authForms">
+        <!-- LOGIN -->
+        <form id="loginForm" style="display:block" onsubmit="return false;">
+          <div class="field"><label>Username</label><input id="loginUser" required></div>
+          <div class="field"><label>Password</label><input id="loginPass" type="password" required></div>
+          <div style="display:flex;gap:8px;justify-content:flex-end">
+            <button class="btn" type="button" id="loginCancel">Cancel</button>
+            <button class="btn primary" type="button" id="loginBtn">Login</button>
+          </div>
+        </form>
+
+        <!-- SIGNUP -->
+        <form id="signupForm" style="display:none" onsubmit="return false;">
+          <div class="field"><label>Username</label><input id="signupUser" required></div>
+          <div class="field"><label>Password</label><input id="signupPass" type="password" required></div>
+          <div class="field"><label>Display name</label><input id="signupDisplay"></div>
+          <div style="display:flex;gap:8px;justify-content:flex-end">
+            <button class="btn" type="button" id="signupCancel">Cancel</button>
+            <button class="btn primary" type="button" id="signupBtn">Create account</button>
+          </div>
+        </form>
+      </div>
+
+      <div style="margin-top:12px;text-align:center">
+        <small id="toggleAuth">Don't have an account? <a href="#" id="showSignup">Sign up</a></small>
+      </div>
+    </div>
+  </div>
+
+  <!-- UPLOAD MODAL -->
+  <div id="uploadModal" class="modal" style="display:none" aria-hidden="true">
+    <div class="modal-card">
+      <h3>Upload Photo</h3>
+      <p class="small-note">Image is stored locally in your browser (demo). In production upload to a server or cloud storage.</p>
+
+      <form id="uploadForm" onsubmit="return false;">
+        <div class="field"><label>Title / Caption</label><input id="upTitle" required></div>
+        <div class="field"><label>Category (comma-separated)</label><input id="upCategory"></div>
+        <div class="field"><label>Choose image (jpg/jpeg/png)</label><input id="upFile" type="file" accept="image/*" required></div>
+        <div style="display:flex;gap:8px;justify-content:flex-end">
+          <button class="btn" type="button" id="uploadCancel">Cancel</button>
+          <button class="btn primary" id="uploadBtn">Upload</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="scripts/gallery.js"></script>
+
+  <!-- INLINE: Auth & Upload handler (works with your gallery.js) -->
+  <script>
+    (function(){
+      // helpers
+      const $ = id => document.getElementById(id);
+      const closeModal = (el) => { if(!el) return; el.style.display='none'; el.setAttribute('aria-hidden','true'); };
+      const openModal  = (el) => { if(!el) return; el.style.display='flex'; el.setAttribute('aria-hidden','false'); };
+
+      // Elements
+      const loginOpen = $('loginOpen');
+      const signupOpen = $('signupOpen');
+      const uploadOpen = $('uploadOpen');
+      const authModal = $('authModal');
+      const loginForm = $('loginForm');
+      const signupForm = $('signupForm');
+      const loginBtn = $('loginBtn');
+      const signupBtn = $('signupBtn');
+      const loginCancel = $('loginCancel');
+      const signupCancel = $('signupCancel');
+      const showSignup = $('showSignup');
+      const authTitle = $('authTitle');
+      const authArea = $('authArea');
+      const uploadModal = $('uploadModal');
+      const uploadBtn = $('uploadBtn');
+      const uploadCancel = $('uploadCancel');
+      const uploadForm = $('uploadForm');
+
+      // user UI area
+      const authAreaNode = $('authArea');
+
+      // storage keys
+      const USERS_KEY = 'pw_demo_users_v1';
+      const CURRENT_KEY = 'pw_demo_current_user_v1';
+      const UPLOADS_KEY = 'pw_demo_uploads_v1';
+
+      // load users object from localStorage
+      function loadUsers(){ try { return JSON.parse(localStorage.getItem(USERS_KEY) || '{}'); } catch(e){ return {}; } }
+      function saveUsers(u){ localStorage.setItem(USERS_KEY, JSON.stringify(u)); }
+      function setCurrent(user){ localStorage.setItem(CURRENT_KEY, JSON.stringify(user)); updateAuthUI(); }
+      function getCurrent(){ try { return JSON.parse(localStorage.getItem(CURRENT_KEY) || 'null'); } catch(e){ return null; } }
+      function saveUploadMetadata(meta){ const arr = JSON.parse(localStorage.getItem(UPLOADS_KEY) || '[]'); arr.unshift(meta); localStorage.setItem(UPLOADS_KEY, JSON.stringify(arr)); }
+
+      // show logged-in UI
+      function updateAuthUI(){
+        const cur = getCurrent();
+        if(!authAreaNode) return;
+        authAreaNode.innerHTML = '';
+        if(cur){
+          // show badge, upload and logout
+          const badge = document.createElement('div'); badge.className='user-badge';
+          badge.innerHTML = `<div class="name">${cur.display || cur.username}</div>`;
+          const uploadBtn = document.createElement('button'); uploadBtn.className='btn primary'; uploadBtn.id='uploadOpenBtn'; uploadBtn.textContent='Upload';
+          const logoutBtn = document.createElement('button'); logoutBtn.className='btn ghost'; logoutBtn.id='logoutBtn'; logoutBtn.textContent='Logout';
+          authAreaNode.appendChild(badge);
+          authAreaNode.appendChild(uploadBtn);
+          authAreaNode.appendChild(logoutBtn);
+
+          // attach handlers
+          uploadBtn.addEventListener('click', ()=> openModal(uploadModal));
+          logoutBtn.addEventListener('click', ()=> {
+            localStorage.removeItem(CURRENT_KEY);
+            updateAuthUI();
+          });
+        } else {
+          // show login & signup
+          const l = document.createElement('button'); l.className='btn'; l.id='loginOpenBtn'; l.textContent='Login';
+          const s = document.createElement('button'); s.className='btn'; s.id='signupOpenBtn'; s.textContent='Sign up';
+          authAreaNode.appendChild(l); authAreaNode.appendChild(s);
+          l.addEventListener('click', ()=> {
+            authTitle.textContent='Login';
+            loginForm.style.display='block'; signupForm.style.display='none';
+            openModal(authModal);
+          });
+          s.addEventListener('click', ()=> {
+            authTitle.textContent='Create account';
+            loginForm.style.display='none'; signupForm.style.display='block';
+            openModal(authModal);
+          });
+        }
+      }
+
+      // signup
+      if(signupBtn){
+        signupBtn.addEventListener('click', ()=>{
+          const user = $('signupUser').value.trim();
+          const pass = $('signupPass').value;
+          const display = $('signupDisplay').value.trim();
+          if(!user || !pass){ alert('Please enter username and password'); return; }
+          const users = loadUsers();
+          if(users[user]) { alert('User exists — choose a different username'); return; }
+          users[user] = { username: user, password: pass, display: display || user };
+          saveUsers(users);
+          setCurrent(users[user]);
+          closeModal(authModal);
+        });
+      }
+
+      // login
+      if(loginBtn){
+        loginBtn.addEventListener('click', ()=>{
+          const user = $('loginUser').value.trim();
+          const pass = $('loginPass').value;
+          if(!user || !pass){ alert('Please enter username and password'); return; }
+          const users = loadUsers();
+          if(!users[user] || users[user].password !== pass){ alert('Invalid credentials'); return; }
+          setCurrent(users[user]);
+          closeModal(authModal);
+        });
+      }
+
+      // cancel buttons
+      if(loginCancel) loginCancel.addEventListener('click', ()=> closeModal(authModal));
+      if(signupCancel) signupCancel.addEventListener('click', ()=> closeModal(authModal));
+
+      // toggle link
+      if(showSignup) showSignup.addEventListener('click', (e)=>{
+        e.preventDefault();
+        authTitle.textContent = 'Create account';
+        loginForm.style.display='none';
+        signupForm.style.display='block';
+      });
+
+      // upload handlers
+      if(uploadCancel) uploadCancel.addEventListener('click', ()=> closeModal(uploadModal));
+      if(uploadBtn){
+        uploadBtn.addEventListener('click', ()=>{
+          const fileInput = $('upFile');
+          const title = $('upTitle').value.trim();
+          const category = $('upCategory').value.trim();
+          if(!fileInput || !fileInput.files || fileInput.files.length === 0){ alert('Choose an image file'); return; }
+          if(!title){ alert('Add a title/caption'); return; }
+          const file = fileInput.files[0];
+          const reader = new FileReader();
+          reader.onload = function(evt){
+            const dataUrl = evt.target.result;
+            // build a new figure element and insert at top
+            const fig = document.createElement('figure');
+            fig.className = 'card';
+            fig.setAttribute('tabindex','0');
+            fig.dataset.full = dataUrl;
+            fig.dataset.caption = title;
+            fig.dataset.category = category || 'User';
+            fig.dataset.date = new Date().toISOString().slice(0,10);
+
+            const img = document.createElement('img');
+            img.src = dataUrl;
+            img.alt = title;
+            img.setAttribute('data-src', dataUrl);
+
+            const cap = document.createElement('figcaption');
+            cap.textContent = title;
+
+            fig.appendChild(img);
+            fig.appendChild(cap);
+
+            // prepend to gallery
+            const gallery = document.getElementById('gallery');
+            if(gallery) gallery.insertBefore(fig, gallery.firstChild);
+
+            // call gallery helper to attach lazy/click handlers and update chips
+            setTimeout(()=>{
+              // ensure gallery script knows about new card: update window.__gallery.cards if available
+              if(window.__gallery && Array.isArray(window.__gallery.cards)) {
+                window.__gallery.cards.unshift(fig);
+              }
+              // ensure image is loaded
+              img.removeAttribute('loading');
+              // rebuild chips (simple approach: click Reset to refresh chips or call the chips building logic if you prefer)
+              // Save upload metadata locally
+              saveUploadMetadata({ caption: title, category: category, date: fig.dataset.date, dataUrl });
+              alert('Uploaded locally — photo added to gallery (demo)');
+              closeModal(uploadModal);
+            }, 150);
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      // init UI
+      updateAuthUI();
+
+      // ensure contact modal open button - wire to existing element id contactOpen
+      const contactOpen = $('contactOpen');
+      const contactModal = $('modal');
+      const modalCancel = $('modalCancel');
+      if(contactOpen && contactModal){
+        contactOpen.addEventListener('click', ()=> openModal(contactModal));
+      }
+      if(modalCancel){
+        modalCancel.addEventListener('click', ()=> closeModal(contactModal));
+      }
+
+      // If user uploaded items exist in localStorage, restore them at startup (optional)
+      (function restoreUploads(){
+        try {
+          const arr = JSON.parse(localStorage.getItem(UPLOADS_KEY) || '[]');
+          if(!arr || !arr.length) return;
+          const gallery = document.getElementById('gallery');
+          arr.reverse().forEach(item => {
+            const fig = document.createElement('figure');
+            fig.className = 'card';
+            fig.setAttribute('tabindex','0');
+            fig.dataset.full = item.dataUrl;
+            fig.dataset.caption = item.caption;
+            fig.dataset.category = item.category || 'User';
+            fig.dataset.date = item.date || new Date().toISOString().slice(0,10);
+
+            const img = document.createElement('img');
+            img.src = item.dataUrl;
+            img.alt = item.caption;
+
+            const cap = document.createElement('figcaption');
+            cap.textContent = item.caption;
+
+            fig.appendChild(img);
+            fig.appendChild(cap);
+            if(gallery) gallery.insertBefore(fig, gallery.firstChild);
+          });
+        } catch(e){}
+      })();
+
+    })();
+  </script>
+  <!-- LIGHTBOX -->
+<div id="lightbox" class="lightbox" aria-hidden="true">
+  <div class="lightbox-content">
+
+    <button id="closeBtn" class="lb-close">×</button>
+
+    <img id="lightImg" alt="Photo" class="lb-img">
+
+    <div class="lb-sidebar">
+      <div id="meta" class="lb-caption"></div>
+
+      <div class="lb-buttons">
+        <button id="prevBtn" class="lb-btn">Prev</button>
+        <button id="nextBtn" class="lb-btn">Next</button>
+        <button id="playPauseBtn" class="lb-btn">Play</button>
+        <button id="infoBtn" class="lb-btn">Info</button>
+        <button id="downloadBtn" class="lb-btn">Download</button>
+        <button id="shareBtn" class="lb-btn">Share</button>
+      </div>
+
+      <div id="prog" class="lb-progress"></div>
+
+      <div id="infoPanel" class="lb-info">
+        <h4>Details</h4>
+        <div id="exif"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
